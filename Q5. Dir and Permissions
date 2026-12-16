@@ -1,0 +1,38 @@
+	1. Create a collaborative directory
+	Requirements:
+		a. Create a group named collab.
+		b. Create two users named user1 and user2.
+		c. Add both users to collab as supplementary group members.
+		d. Create a directory /shared/projects.
+		e. Set group ownership of the directory to collab.
+		f. Set permissions so that:
+			§ Owner has full permissions.
+			§ Group has full permissions.
+			Others have no permissions.
+		g. Enable SGID so that files and directories created inside /shared/projects inherit the directory's group ownership.
+
+#groupadd collab
+#useradd -G collab user1
+#useradd -G collab user2
+#mkdir /shared/projects
+#chgrp collab /shared/projects
+#chmod 2770 /shared/projects
+
+	2. A company requires a shared directory with the following configuration:
+		a. Create a group named developers.
+		b. Create users dev1, dev2 and dev3.
+		c. Add all three users to developers as supplementary groups.
+		d. Create /company/development.
+		e. Set owner as root and group as developers.
+		f. Set permissions to 2770.
+		g. Ensure all files and subdirectories created inside inherit the developers group.
+		
+#groupadd developers
+#useradd -G developers dev1
+#useradd -G developers dev2
+#useradd -G developers dev3
+#mkdir /company/development
+#chown root:developers /company/development
+#chmod 2770 /company/development
+#ls -ld /company/development
+

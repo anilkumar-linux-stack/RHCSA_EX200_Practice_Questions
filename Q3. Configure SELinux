@@ -1,0 +1,40 @@
+Configure the SEIinux 
+
+The webserver is running on non-standard port 82 having an issue in servera the web content. Debug and fix the issue. 
+a) The webservers can serve all the existing HTML file located at Ivar/www/html directory. 
+b) The webserver can serve the content on port 82.
+c) Make the content accessible through httadL11.22525Q.11S
+
+
+
+Check whether the http package is installed, if not install it. 
+#rpm -q httpd
+#yum install httpd -y
+
+Check the status of the httpd service. 
+#systemctl status httpd.service
+#systemctl enable --now httpd.service
+
+Configure the custom port in the httpd.conf.
+#vi /etc/httpd/conf/httpd.conf
+#replace port 80 to 82 at the line Listen
+
+Check if the traffic is allowed from port 82 and service http.
+#firewall-cmd --list-ports
+#firewall-cmd --list-services
+
+Configure firewall to allow the traffic with 82. 
+#firewall-cmd --permanent --add-port=82/tcp
+#firewall-cmd --permanent --add-service=http
+#firewall-cmd --reload.
+
+Configure selinux, add port 82 in the http context. 
+#semanage port -l | grep -I http_port_t
+#semanage port -a -t http_port_t -p tcp 82
+
+Restart the http service:
+#systemctl reload httpd.service
+#systemctl restart httpd.service
+
+Check the connection:
+#curl -v localhost:82

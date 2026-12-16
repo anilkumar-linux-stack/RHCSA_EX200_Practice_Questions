@@ -1,0 +1,26 @@
+
+Sample Question:
+
+Create a repository file 
+http://content_example.com/rhe110_O/x86 64/dvd/AppStream
+http://content.example.com/rhe110.O/x86 64/dvd/BaseOS
+
+
+Solution:
+Repos are defined with .repo extension. 
+Default repos path is "/etc/yum.repos.d/file. Repo"
+
+#vi /etc/yum.repos.d/local.repo
+
+Add the below content:
+[BaseOS]
+Name=base os repos for the system
+Baserul=http://content_example.com/rhe110_O/x86 64/dvd/BaseOS
+Enabled=1
+Gpgcheck=0
+
+[AppStream]
+Name=Appstream repos for the system
+Baserul=http://content_example.com/rhe110_O/x86 64/dvd/AppStream
+Enabled=1
+Gpgcheck=0

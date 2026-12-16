@@ -1,0 +1,169 @@
+Task 1: Create a group
+	Create a group named sysadmins.
+	Verify that the group exists.
+
+#groupadd sysadmins
+#cat /etc/group | grep sysadmins
+#getent group sysadmins
+
+
+Task 2: Create users
+	Create users anil, kumar and rahul.
+	Ensure all three users have home directories.
+	Verify their home directories.
+
+#useradd -m anil
+#useradd -m kumar
+#useradd -m rahul
+#getent passwd anil
+#getent passwd kumar
+#getent passwd rahul
+#ls -ld /home/{anil,kumar,rahul}
+
+Task 3: Primary group
+	Create a group named developers.
+	Create a user named developer1.
+	Assign developers as the primary group of developer1.
+
+#groupadd developers
+#useradd -m -g developers developer1
+#getent group developers
+#getent passwd developer1
+
+
+Task 4: Supplementary groups
+	Create groups testing and production.
+	Add user anil to both groups as supplementary groups.
+	Ensure existing supplementary group memberships are not removed.
+
+#groupadd testing
+#groupadd production
+#usermod -aG testing anil
+#usermod -aG production anil
+#id -a anil
+
+
+Task 5: Delete users
+	Delete user rahul.
+	Delete the user's home directory and mail spool.
+	
+#userdel -r rahul
+
+Task 6: UID and GID
+	Create a group named database with GID 5005.
+	Create a user named dbadmin with UID 6005.
+	Assign database as the primary group.
+	
+#groupadd -g 5005 database
+#useradd -u 6005 -g 5005 dbadmin
+
+
+Task 7: Custom home directory
+	Create user backup.
+	Set the home directory to /backup/backup.
+	Ensure the directory is created automatically.
+	
+#useradd -m -d /backup/backup backup
+#getent passwd backup
+
+
+Task 8: Login shell
+	Create user operator.
+	Set the login shell to /bin/bash.
+	Verify the configured shell.
+	
+#useradd -s /bin/bash operator
+#getent passwd operator
+
+
+Task 9: Lock and unlock
+	Lock the account anil.
+	Verify that the account is locked.
+	Unlock the account.
+	
+#usermod -L anil
+#passwd -s anil
+#usermod -U anil
+
+
+Task 10: Password ageing
+- Configure user kumar with:
+	Minimum password age: 2 days.
+	Maximum password age: 45 days.
+	Warning period: 7 days.
+	Account inactivity after password expiry: 10 days.
+
+#chage -m 2 -M 45 -W 7 -I 10 kumar
+
+
+Task 11: Account expiry
+	Create user temporary.
+	Set the account expiry date to December 31, 2027.
+	Verify the expiry date.
+	
+#useradd temporary
+#change -E 2027/12/31 temporary
+
+
+Task 12: Group membership modification
+	Create groups developers, testers and admins.
+	Create user projectuser.
+	Assign developers as the primary group.
+Add testers and admins as supplementary groups.
+	
+#groupadd developers
+#groupadd testers
+#groupadd admins
+#useradd -g developers projectuser
+#usermod -aG testers,admins projectuser
+	
+Task 13: Password configuration
+	Create user webadmin.
+	Set a password.
+	Force the user to change the password at the next login.
+
+#useradd webadmin
+#passwd -s webadmin
+#passwd -d webadmin
+	
+Task 14: Remove supplementary group
+	User projectuser belongs to testers and admins.
+	Remove only testers.
+	Ensure admins membership remains intact.
+	
+#gpasswd -d projectuser testers 
+
+
+Task 15: Comprehensive user management
+Create the following configuration:
+Requirement	Value
+Username	storageadmin
+UID	7005
+Primary group	storage
+GID	7005
+Supplementary group	backup
+Home directory	/storage/storageadmin
+Login shell	/bin/bash
+Account expiry	2027-12-31
+Ensure the user and groups are created correctly and verify everything.
+
+#groupadd -g 7005 storage
+#useradd -u 7005 -g 7005 -G backup -d /storage/storageadmin -s /bin/bash  storageadmin
+#chage -E 2027/12/31 storageadmin
+
+
+
+Create the following users , and group memberships: 
+a) A group named sysmgrs. 
+b) A user john who belongs to sysmgrs as a supplementary group 
+c) A user emma who belongs to sysmgrs as a supplementary group 
+d) A user michael who does not have access to an interactive shell on the system and who is not a member of sysmgrs. 
+e) John,emma , and michael Should have password as compedel
+
+#groupadd sysmgrs
+#useradd -G sysmgrs john
+#useradd -G sysmgrs emma
+#useradd -s /sbin/nologin michael
+#passwd john
+#passwd emma
+#passwd michael

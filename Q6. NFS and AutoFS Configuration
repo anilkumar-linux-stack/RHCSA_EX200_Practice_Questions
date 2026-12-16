@@ -1,0 +1,152 @@
+Task 1. Basic automatic mounting
+	a. NFS Server IP: 10.10.10.2
+	b. NFS export: /nfsdata
+	c. Client mount directory: /mnt/nfs
+	d. Configure Autofs to mount the NFS share automatically when accessed.
+	e. Set an idle timeout of 60 seconds.
+	
+Setting up NFS server:
+Install nfs related packages:
+#yum install nfs* -y
+#create a mount to share and mount on /nfsdata
+
+Start the nfs-server service
+#systemctl enable --now nfs-server
+
+Share The /nfsdata to other servers.
+#vi /etc/exports
+#/nfsdata 10.10.10.3(rw,sync)
+
+Configure Auto fs in client now:
+#yum install autofs*  nfs* -y
+#systemctl enable --now autofs
+#systemctl enable --now nfs-server
+#vi /etc/auto.master
+#/mnt  /etc/auto.misc --timeout=60
+#vi /etc/auto.misc
+#nfs -rw,sync,soft 10.10.10.2:/nfsdata
+#systemctl restart autofs
+
+
+
+Task 2. Configure read-only NFS mount
+	a. NFS Server: 10.10.10.2
+	b. Export directory: /software
+	c. Mount directory: /mnt/software
+	d. Configure Autofs with read-only permissions.
+	e. Verify that users cannot modify files.
+
+
+
+
+Task 3. Configure read-write NFS mount
+	1. NFS Server: 10.10.10.2
+	2. Export: /backup
+	3. Mount point: /mnt/backup
+	4. Configure read-write access.
+	5. Set timeout to 120 seconds.
+
+
+
+Task 4. Indirect map configuration
+Configure the following shares using an indirect map.
+NFS export on server	Client access path
+/data	/mnt/nfs/data
+/backup	/mnt/nfs/backup
+/software	/mnt/nfs/software
+	• NFS Server: 10.10.10.2
+	• NFS Client: 10.10.10.3
+	• Use /etc/auto.master and /etc/auto.nfs
+
+
+Task 5. Direct map configuration
+Configure a direct map to mount:
+	• NFS Server: 10.10.10.2
+	• Export: /project
+	• Client mount: /project
+Use /etc/auto.master and /etc/auto.direct.
+
+
+Task 6. Multiple NFS shares
+Since you currently have only one NFS server, we'll simulate multiple NFS shares using different directories on the same server.
+Server	Export	Client mount path
+10.10.10.2	/dev	/mnt/dev
+10.10.10.2	/test	/mnt/test
+10.10.10.2	/prod	/mnt/prod
+Configure automatic mounting using Autofs.
+
+
+
+Task 7. Mount with specific permissions
+	• Server: 10.10.10.2
+	• Export: /shared
+	• Client mount: /mnt/shared
+	• Read/write access.
+	• File permissions: 0660.
+	• Directory permissions: 0770.
+Note: Configure actual file and directory permissions on the NFS server using chmod. NFS mount options alone do not enforce these modes.
+
+
+Task 8. Configure NFSv4
+Configure Autofs using NFSv4.
+	• Server: 10.10.10.2
+	• Export: /projects
+	• Client mount: /mnt/projects
+	• Filesystem type: nfs4 (or nfs with NFS version 4 options).
+
+Task 9. Configure wildcard mapping
+On the NFS server, create:
+/home/dev1
+/home/dev2
+/home/dev3
+Configure Autofs on the client so users can automatically access their respective home directories under /home.
+	• NFS Server: 10.10.10.2
+	• NFS Client: 10.10.10.3
+
+Task 10. Configure multiple mount options
+	• NFS Server: 10.10.10.2
+	• Export: /engineering
+	• Client mount: /mnt/engineering
+	• Filesystem: NFS
+	• Read-only.
+	• Hard mount.
+	• Timeout: 90 seconds.
+
+
+Task 11. Autofs service failure
+Autofs is installed on 10.10.10.3, but the NFS share is not mounting.
+Troubleshoot and fix the issue.
+
+
+Task 12. Incorrect master map
+You configured:
+/mnt/nfs /etc/auto.nfs
+But the share is not mounting.
+Identify possible configuration mistakes and correct them.
+
+
+Task 13. NFS connectivity issue
+Autofs configuration is correct, but accessing the mount directory gives an error.
+Check:
+	• NFS server connectivity: 10.10.10.2
+	• NFS exports.
+	• Firewall on server.
+	• NFS client utilities.
+	• Autofs service on client.
+
+Task 14. Automatic unmount issue
+The NFS share mounts successfully but does not automatically unmount after 60 seconds.
+Identify and fix the issue.
+
+
+
+Task 15. Complete Autofs configuration
+Configure an NFS share with the following requirements:
+	1. NFS Server: 10.10.10.2
+	2. Export directory: /company
+	3. Client mount directory: /mnt/company
+	4. Use indirect mapping.
+	5. Read/write access.
+	6. Timeout: 60 seconds.
+	7. Enable Autofs at boot.
+	8. Verify automatic mounting and unmounting.
