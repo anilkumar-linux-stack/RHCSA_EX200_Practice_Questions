@@ -152,7 +152,7 @@ Ensure the user and groups are created correctly and verify everything.
 #chage -E 2027/12/31 storageadmin
 
 
-
+Sample Question:
 Create the following users , and group memberships: 
 a) A group named sysmgrs. 
 b) A user john who belongs to sysmgrs as a supplementary group 
@@ -160,6 +160,7 @@ c) A user emma who belongs to sysmgrs as a supplementary group
 d) A user michael who does not have access to an interactive shell on the system and who is not a member of sysmgrs. 
 e) John,emma , and michael Should have password as compedel
 
+Solution:
 #groupadd sysmgrs
 #useradd -G sysmgrs john
 #useradd -G sysmgrs emma
