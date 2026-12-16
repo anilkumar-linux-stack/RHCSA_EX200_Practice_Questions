@@ -4,7 +4,8 @@ Task 1. Basic automatic mounting
 	c. Client mount directory: /mnt/nfs
 	d. Configure Autofs to mount the NFS share automatically when accessed.
 	e. Set an idle timeout of 60 seconds.
-	
+
+SOLUTION:
 Setting up NFS server:
 Install nfs related packages:
 #yum install nfs* -y
