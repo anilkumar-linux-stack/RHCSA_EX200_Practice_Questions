@@ -1,0 +1,42 @@
+To check all the existing connections:
+#nmcli con show
+
+To check only the active connections:
+#nmcli con show --active
+
+To check the device details:
+#nmcli dev show device_name
+
+To add or modify the existing network:
+#nmcli con add/mod
+
+To add the new connection:
+#nmcli con add 
+	Options:
+		#con-name new_connection
+		#type ethernet
+		#ifname device
+		#autoconnect yes/no
+		#ip4 17.2.23.2/24
+		#gw4 17.2.23.1
+		
+To Modify the existing Connections:
+#nmcli con mod
+	Options: 
+		#+/-
+		#ipv4.address
+		#ipv4.gateway
+		#ipv4.dns
+		#ipv4.dns-search
+		#ipv4.method manual/auto
+		
+To down or up the connections:
+#nmcli con up/down connection_name
+
+To delete the connection:
+#nmcli con del connection_name
+
+Very Important:-
+To restart the network manager:
+#systemctl enable Networkmanager
+
