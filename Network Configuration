@@ -40,3 +40,27 @@ Very Important:-
 To restart the network manager:
 #systemctl enable Networkmanager
 
+
+Sample Question:
+Configure network and set the static hostname
+IP ADDRESS-172.25.250.10
+NETMASK-255.255.255.0
+GATEWAY-172.25.250.254
+DNS/Name server= 172.25.250.254
+Domain name = lab.example.com
+
+Set Hostname 
+Hostname= servera.lab.example.com
+
+SOLUTION:
+
+#nmcli con show -- See the current network profiles
+#nmcli con mod <con-name> ipv4.method manual ipv4.address 172.25.250.10/24 ipv4.gateway 172.25.250.254 ipv4.dns 172.25.250.254 ipv4.dns-search lab.example.com 
+#nmcli con down <con-name>
+#nmcli con up <con-name>
+#systemctl enable --now Networkmanager
+
+Setting Hostname:
+#hostnamectl set-hostname servera.lab.example.com
+
+
