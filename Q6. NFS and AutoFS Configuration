@@ -4,8 +4,7 @@ Task 1. Basic automatic mounting
 	c. Client mount directory: /mnt/nfs
 	d. Configure Autofs to mount the NFS share automatically when accessed.
 	e. Set an idle timeout of 60 seconds.
-
-SOLUTION:
+	
 Setting up NFS server:
 Install nfs related packages:
 #yum install nfs* -y
@@ -29,125 +28,96 @@ Configure Auto fs in client now:
 #systemctl restart autofs
 
 
-
-Task 2. Configure read-only NFS mount
-	a. NFS Server: 10.10.10.2
-	b. Export directory: /software
-	c. Mount directory: /mnt/software
-	d. Configure Autofs with read-only permissions.
-	e. Verify that users cannot modify files.
-
-
-
-
-Task 3. Configure read-write NFS mount
-	1. NFS Server: 10.10.10.2
-	2. Export: /backup
-	3. Mount point: /mnt/backup
-	4. Configure read-write access.
-	5. Set timeout to 120 seconds.
-
-
-
-Task 4. Indirect map configuration
-Configure the following shares using an indirect map.
-NFS export on server	Client access path
-/data	/mnt/nfs/data
-/backup	/mnt/nfs/backup
-/software	/mnt/nfs/software
-	• NFS Server: 10.10.10.2
-	• NFS Client: 10.10.10.3
-	• Use /etc/auto.master and /etc/auto.nfs
-
-
-Task 5. Direct map configuration
+Task 2. Direct map configuration
 Configure a direct map to mount:
-	• NFS Server: 10.10.10.2
-	• Export: /project
-	• Client mount: /project
+	a. NFS Server: 10.10.10.2
+	b. Export: /project
+	c. Client mount: /project
 Use /etc/auto.master and /etc/auto.direct.
 
+Add the below Content in the auto.master file
+/-      /etc/auto.misc
 
-Task 6. Multiple NFS shares
-Since you currently have only one NFS server, we'll simulate multiple NFS shares using different directories on the same server.
-Server	Export	Client mount path
-10.10.10.2	/dev	/mnt/dev
-10.10.10.2	/test	/mnt/test
-10.10.10.2	/prod	/mnt/prod
-Configure automatic mounting using Autofs.
+Add the below content in the auto.misc file
+/project                -fstype=nfs,rw,sync     10.10.10.2:/project
 
+Access the Directory
+#cd /project
 
-
-Task 7. Mount with specific permissions
-	• Server: 10.10.10.2
-	• Export: /shared
-	• Client mount: /mnt/shared
-	• Read/write access.
-	• File permissions: 0660.
-	• Directory permissions: 0770.
-Note: Configure actual file and directory permissions on the NFS server using chmod. NFS mount options alone do not enforce these modes.
+Check if the directory is mounted
+# df -h /project
 
 
-Task 8. Configure NFSv4
+Task 3. Configure NFSv4
 Configure Autofs using NFSv4.
-	• Server: 10.10.10.2
-	• Export: /projects
-	• Client mount: /mnt/projects
-	• Filesystem type: nfs4 (or nfs with NFS version 4 options).
+	a. Server: 10.10.10.2
+	b. Export: /projects
+	c. Client mount: /mnt/projects
+	d. Filesystem type: nfs4 (or nfs with NFS version 4 options).
 
-Task 9. Configure wildcard mapping
+We need to add entry in the auto.misc
+#vi /etc/auto.misc
+Directory    -fstype=nfs,rw,vers=3,sync source server:/mount
+
+Task 4. Configure wildcard mapping
 On the NFS server, create:
 /home/dev1
 /home/dev2
 /home/dev3
 Configure Autofs on the client so users can automatically access their respective home directories under /home.
-	• NFS Server: 10.10.10.2
-	• NFS Client: 10.10.10.3
+	NFS Server: 10.10.10.2
+	NFS Client: 10.10.10.3
 
-Task 10. Configure multiple mount options
-	• NFS Server: 10.10.10.2
-	• Export: /engineering
-	• Client mount: /mnt/engineering
-	• Filesystem: NFS
-	• Read-only.
-	• Hard mount.
-	• Timeout: 90 seconds.
+Solution:
+On-nfs server
+First create users if not exist- dev1, dev2, dev3
+Let's assume we have /export/home NFS Home directory server
+#vi /etc/exports
+#/home   client(rw,sync,no_root_squash)
+#exportfs -rav
 
-
-Task 11. Autofs service failure
-Autofs is installed on 10.10.10.3, but the NFS share is not mounting.
-Troubleshoot and fix the issue.
-
-
-Task 12. Incorrect master map
-You configured:
-/mnt/nfs /etc/auto.nfs
-But the share is not mounting.
-Identify possible configuration mistakes and correct them.
-
-
-Task 13. NFS connectivity issue
-Autofs configuration is correct, but accessing the mount directory gives an error.
-Check:
-	• NFS server connectivity: 10.10.10.2
-	• NFS exports.
-	• Firewall on server.
-	• NFS client utilities.
-	• Autofs service on client.
-
-Task 14. Automatic unmount issue
-The NFS share mounts successfully but does not automatically unmount after 60 seconds.
-Identify and fix the issue.
+On-client Server
+Users should exist/create with the same uid and gid. 
+#vi /etc/auto.master
+#/home  /etc/auto.misc
+#vi /etc/auto.misc
+#* -fstype=nfs,rw,sync  client:/home/&
+#systemctl restart autofs
 
 
 
-Task 15. Complete Autofs configuration
-Configure an NFS share with the following requirements:
-	1. NFS Server: 10.10.10.2
-	2. Export directory: /company
-	3. Client mount directory: /mnt/company
-	4. Use indirect mapping.
-	5. Read/write access.
-	6. Timeout: 60 seconds.
-	7. Enable Autofs at boot.
-	8. Verify automatic mounting and unmounting.
+Task 5. Configure autofs to automount the home directories of remoteuser18 as follows 
+a) serverb.lab.example.com ( 172.25.250.11 ) NFS-exports Irhome to your system. This contains a pre-configured home directory for the user remoteuser18 
+b) remoteuser18 's home directory is serverb.lab.example.com:/rhome/remoteuserl8 
+c) remoteuser18 's home directory should be automounted locally beneath: lhome/remoteuserl 8 
+d) Home directory must be writable by their users. 
+e) remoteuser18 password is compedel.
+
+Solution:
+On -NFS Server
+Create rhome directory and mount it.
+#mkdir /rhome
+
+While creating the user define /rhome/user as home directory for user. 
+#useradd -m -d /rhome/remoteuser18 remoteuser18
+
+Export the home directory /rhome to the clients
+#vi /etc/exports
+#/rhome client(rw,sync,no_root_squash)
+#exportfs -rav
+
+On Client server:-
+configure auto.master 
+#vi /etc/auto.master
+#/home /etc/auto.misc
+
+Configure auto.misc
+#vi /etc/auto.misc
+#*    -fstype=nfs,rw,sync    source:/rhome/&
+
+Restart autofs service
+#systemctl restart auofs
+
+Create user with same uid and gid as in source nfs server
+
+You may get warning that directory already exists, as users home directory already exist in source nfs server. 
