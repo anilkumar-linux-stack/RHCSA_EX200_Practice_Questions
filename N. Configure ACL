@@ -1,0 +1,40 @@
+Task 1: User-Specific ACL
+Configure ACL permissions on /shared/report.txt so that user john has read and write permissions.
+
+
+Task 2: Multiple Users
+Configure ACL permissions on /shared/data.txt so that:
+	• john has read and write permissions.
+	• testuser has read-only permission.
+
+
+Task 3: Group ACL
+Configure /shared/project.txt so that group developers has read and write permissions through ACL.
+
+
+Task 4: Copied File ACL
+Copy /etc/hosts to /shared/hosts and configure ACL permissions so that user john has read-only access to the copied file.
+
+
+Task 5: Remove ACL
+Remove all ACL permissions assigned to user john on /shared/report.txt.
+
+
+Task 6: Default ACL
+Configure /shared so that all newly created files and directories inherit read and write ACL permissions for user john.
+
+
+Task 7: ACL Verification
+Display the ACL permissions configured on /shared/data.txt.
+
+
+Task 8: Modify ACL
+Change user john's ACL permissions on /shared/report.txt from read-only to read and write.
+
+
+Task 9: Mask Permission
+Configure /shared/project.txt so that the ACL mask allows read-only access.
+
+
+Task 10: Recursive ACL
+Configure ACL permissions recursively on /shared so that user john has read and execute permissions on existing files and directories.
