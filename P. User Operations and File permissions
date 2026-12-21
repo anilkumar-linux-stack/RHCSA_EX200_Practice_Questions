@@ -1,0 +1,102 @@
+Task 1: Create a user account
+Create a user named john with UID 2500, home directory /home/john and login shell /bin/bash.
+
+Solution:
+#useradd -u 25000 --m -s /bin/bash john
+
+Task 2: Create multiple users
+Create three users: alice, bob, and charlie. Ensure all three have home directories.
+
+Solution:
+#useradd -m alice
+#useradd -m bob
+#useradd -m charlie
+#ls -ld /home/*
+
+
+Task 3: Create a system user
+Create a system account named backupuser without creating a regular home directory.
+
+Solution:
+#useradd -r -M  backupuser
+-r = system account
+-M = no-home-dir
+
+Task 4: Modify an existing user
+Modify user john and change their login shell to /bin/sh.
+
+Solution:
+#usermod -s /bin/sh john
+
+
+Task 5: Lock and unlock a user
+Lock the account alice. Later, unlock the same account.
+
+Solution:
+#usermod -L alice 
+#usermod -U alice
+
+Task 6: Set password expiry
+Configure user bob so that their password expires after 60 days.
+
+Solution:
+#chage -l 
+#chage -M 60 bob
+
+Task 7: Delete a user
+Delete user charlie and remove their home directory as well.
+
+Solution:
+#userdel -r charlie
+
+Task 8: Create a group
+Create a group named developers with GID 3000.
+
+Solution:
+#groupadd -g 3000 developers
+
+
+Task 9: Add users to a group
+Add users john and alice to the supplementary group developers, without removing their existing supplementary groups.
+
+Solution:
+#usermod -aG developers alice
+#usermod -aG developers john
+
+Task 10: Change a user's primary group
+Change the primary group of user bob to developers.
+
+Solution:
+#usermod -g developers bob
+
+Task 11: Change file permissions
+Set the permissions of /data/project.txt to:
+	• Owner: Read and write
+	• Group: Read only
+	• Others: No permissions
+
+Solution:
+#chmod 640 /data/project.txt
+
+Task 12: Recursive permissions
+Set directory /data/project and all its contents to permission 755.
+
+Solution:
+#chmod -R 755 /data/project
+
+Task 13: Change ownership
+Change the owner of /data/project.txt to john and group to developers.
+
+Solution:
+#chown john:developers /data/project.txt
+
+Task 14: Set default file permissions
+Configure the default permissions for a user so that newly created files have permissions 640 and newly created directories have permissions 750.
+
+Solution:
+
+
+Task 15: Special permissions
+Configure /shared so that all users can create files, but users cannot delete other users' files from that directory.
+
+Solution:
