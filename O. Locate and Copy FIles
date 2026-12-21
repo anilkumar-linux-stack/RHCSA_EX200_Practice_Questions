@@ -1,0 +1,37 @@
+Task 1: Find large files
+Your administrator asks you to identify all files larger than 100 MB under /var.
+Requirements:
+	• Search recursively under /var.
+	• Display only regular files.
+	• Display files larger than 100 MB.
+	• Show their file sizes in a human-readable format.
+Your task: Write the Linux command.
+
+
+Task 2: Find and copy large files
+You need to find all files larger than 50 MB under /var/log and copy them into /backup/largefiles.
+Requirements:
+	• Search recursively.
+	• Only regular files.
+	• Preserve the original files.
+	• Copy the matching files to /backup/largefiles.
+Your task: Write the command.
+
+
+Task 3: Find files modified recently
+Find all files under /home that were modified within the last 7 days.
+Your task: Write the command.
+
+
+Task 4: Find files by extension
+Find all .log files under /var/log and copy them into /backup/logfiles.
+Your task: Write the command.
+
+
+Task 5: EX200 scenario
+A system administrator wants to find files larger than 200 MB under / and save the results in /root/largefiles.txt.
+Requirements:
+	• Search the entire filesystem.
+	• Avoid displaying permission-denied errors.
+	• Save matching file paths into the specified file.
+Your task: Write the command.
