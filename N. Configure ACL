@@ -1,40 +1,97 @@
 Task 1: User-Specific ACL
 Configure ACL permissions on /shared/report.txt so that user john has read and write permissions.
 
+Solution: 
+First ensure ACL is installed.
+#rpm -q acl*
+
+Install ACL
+#yum install acl
+
+Check the permissions now.
+#getfacl /shared/report.txt
+
+Set the permissions now.
+#setfacl -m u:john:rw- /shared/report.txt
+
+Check the permissions now.
+#getfacl /shared/report.txt
+
 
 Task 2: Multiple Users
 Configure ACL permissions on /shared/data.txt so that:
 	• john has read and write permissions.
 	• testuser has read-only permission.
 
+Solution:
+As John permissions already given in above questions.
+
+Add permissions for testuser now.
+#setfacl -m u:testuser:r-- /shared/report.txt
+
 
 Task 3: Group ACL
 Configure /shared/project.txt so that group developers has read and write permissions through ACL.
+
+Solution:
+Create Developers group if not exist.
+#groupadd developers
+
+Add the permissions for group
+#setfacl -m g:developers:rw- /shared/report.txt
 
 
 Task 4: Copied File ACL
 Copy /etc/hosts to /shared/hosts and configure ACL permissions so that user john has read-only access to the copied file.
 
+Solution:
+Copy file
+#cp -pr /etc/hosts /shared/hosts
+
+Check existing ACL permissions
+#getfacl /shared/hosts
+
+Add permissions now.
+#setfacl -m u:john:r-- /shared/hosts
+
 
 Task 5: Remove ACL
 Remove all ACL permissions assigned to user john on /shared/report.txt.
+
+Solution:
+#setfacl -x u:john /shared/report.txt
 
 
 Task 6: Default ACL
 Configure /shared so that all newly created files and directories inherit read and write ACL permissions for user john.
 
+Solution:
+#setfacl -d -m u:john:rw- /shared
 
 Task 7: ACL Verification
 Display the ACL permissions configured on /shared/data.txt.
+
+Solution:
+#getfacl /shared/data.txt
 
 
 Task 8: Modify ACL
 Change user john's ACL permissions on /shared/report.txt from read-only to read and write.
 
+Solution:
+#setfacl -m u:john:rw- /shared/report.txt
 
 Task 9: Mask Permission
 Configure /shared/project.txt so that the ACL mask allows read-only access.
 
+Solution:
+#setfacl -m m::r-- /shared/project.txt
+
 
 Task 10: Recursive ACL
 Configure ACL permissions recursively on /shared so that user john has read and execute permissions on existing files and directories.
+
+Solution:
+#setfacl -R -m u:john:rx /shared/
+
+
