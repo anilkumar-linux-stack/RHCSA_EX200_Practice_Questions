@@ -1,0 +1,41 @@
+Task 1. Extend Logical Volume by Fixed Size
+
+Your server has the following existing configuration:
+Requirement	Value
+VG	datavg
+LV	backup
+Current LV size	500 MiB
+Filesystem	XFS
+Mount point	/backup
+Tasks:
+	1. Increase the logical volume size by 500 MiB.
+	2. Extend the filesystem to use the additional space.
+	3. Ensure the filesystem remains mounted.
+	4. Verify the new LV and filesystem size.
+
+Solution:-
+Add new disk and make it PV.
+#pvcreate /dev/sdb4
+
+Extend the VG
+#vgextend datavg /dev/sdb4
+
+Extend the LV
+#lvextend -l +500M /dev/datavg/backup -r
+
+Verify the disk size.
+#df -h
+
+
+Task 2. Extend Logical Volume Using 100%FREE
+Your server has a volume group named datavg with an existing LV named backup.
+Tasks:
+	1. Check the available free space in datavg.
+	2. Extend backup using 100% of the remaining free space.
+	3. Resize the filesystem automatically.
+	4. Verify the new size.
+
+Solution:-
+Extend the lv 100%FREE
+#lvextend -l 100%FREE /dev/datavg/backup -r
+
