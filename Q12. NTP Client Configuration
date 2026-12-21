@@ -1,0 +1,46 @@
+Task 1. Configure your system so that it is an NTP client of classroom.example.com.
+
+Solution:
+Ensure Chrony is installed.
+#rpm -q chrony
+
+Install Chrony
+#yum install chrony
+
+Enable and start chrony service
+#systemctl enable --now chronyd
+
+Check NTP is activated
+#timedatectl 
+
+Check what are the sources for sync
+#chronyc sources
+
+Edit the new NTP Server
+#vi /etc/chrony.conf
+#server classroom.example.com iburst
+
+Restart the service
+#systemctl restart chronyd
+
+
+Task 2. Configure your system so that it is an NTP client of time.google.com.
+
+Solution:
+#vi /etc/chrony.conf
+#server time.google.com iburst
+
+
+Task 4. Configure your system so that it is an NTP client of 192.168.1.100.
+
+Solution:
+#vi /etc/chrony.conf
+#server 192.168.1.100 iburst
+
+Task 5. Configure your system so that it uses both ntp1.example.com and ntp2.example.com as NTP servers.
+
+Solution:
+#vi /etc/chrony.conf
+#server ntp1.example.com iburst
+#server ntp2.example.com iburst
+
