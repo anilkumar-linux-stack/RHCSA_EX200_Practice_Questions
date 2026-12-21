@@ -1,0 +1,97 @@
+Task 1. Create a Swap Partition
+Create a new swap partition according to the following requirements:
+	a. Use disk /dev/vdb.
+	b. Create a new partition of size 2 GiB.
+	c. Set the partition type to Linux swap.
+	d. Format the partition as swap.
+	e. Configure the swap partition to activate automatically at system boot.
+	f. Verify that the swap partition is active.
+	
+	
+Solution:- 
+Let's take disk /dev/sdb2 after making 2gb Partition from /dev/sdb.
+
+Through fdisk Command. 
+#fdisk /dev/sdb
+#t
+#82
+#w
+
+Format as swap.
+#mkswap /dev/sdb2
+
+Check the existing swap
+#free -h
+
+Activate the swap
+#swapon /dev/sdb2
+
+Check the swap again
+#free -h
+
+Make it persistent
+#UUID=ID   swap  swap defaults 0 0 
+
+Verify if it works or not:-
+#swapoff /dev/sdb2
+#free -h
+#swapon -a 
+#free -h
+
+Task 2. Create a swap file according to these requirements:
+	1. Create a file named /swapfile.
+	2. Set its size to 2 GiB.
+	3. Set appropriate permissions so only root can access it.
+	4. Format it as swap.
+	5. Activate the swap file.
+	6. Configure automatic activation after reboot.
+	7. Verify using swapon --show
+
+Solution:-
+
+Create swap under /swapfile with 2gb
+Create and allocate 2gb Size for swapfile.
+#fallocate -l +2gb /swapfile
+#chmod 0600 /swapfile
+#mkswap /swapfile
+#swapon /swapfile
+
+
+Task 3. Increase Swap Space
+Your server currently has a 2 GiB swap partition.
+Requirements:
+	1. Create an additional 2 GiB swap file.
+	2. Activate the new swap file.
+	3. Make it persistent across reboot.
+	4. Verify total available swap space.
+
+Solution:
+Check existing swap devices
+#swapon --show
+Create another /swapfile1
+#touch /swapfile1
+#chmod  0600 /swapfile1
+#mkswap /swapfile1
+#swapon /swapfile1
+#swapon --show
+
+Task 4. Remove Swap Configuration
+Requirements:
+	1. Identify all active swap spaces.
+	2. Disable the swap file /swapfile.
+	3. Remove its entry from /etc/fstab.
+	4. Remove the swap file.
+	5. Verify that the swap file is no longer active.
+
+Solution:-
+Identify all swap devices
+#swapon --show
+#swapoff /dev/sdb2
+#swapoff /swapfile
+#swapoff /swapfile1
+#rm -rf /swapfile*
+#vi /etc/fstab -- remove the swap entries
+
+
+
+

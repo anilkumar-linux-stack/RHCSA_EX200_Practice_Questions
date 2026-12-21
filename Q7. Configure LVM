@@ -77,3 +77,29 @@ Verify if fstab configuration
 #findmnt --verify
  -----------------------------------------------------------------------------------------------------------------------
 
+
+
+Task 2:- Create a logical volume according to the following requirements:
+	1. Use /dev/vdb as the physical disk.
+	2. Create a physical volume on /dev/vdb.
+	3. Create a volume group named datavg.
+	4. Set the physical extent size to 8 MiB.
+	5. Create a logical volume named backup with a size of 500 MiB.
+	6. Format the logical volume with an XFS filesystem.
+	7. Create a mount point /backup.
+	8. Configure the logical volume to mount automatically at system boot.
+	9. Verify that the filesystem is mounted successfully.
+
+Solution:-
+Let's take disk /dev/sdb3
+
+#pvcreate /dev/sdb3
+#vgcreate  datavg -s 8M /dev/sdb3
+#lvcreate -n backup -L +500M datavg /lvcreate -n backup -l 100%FREE datavg
+#mkfs.xfs /dev/datavg/backup
+#mkdir /backup
+#mount /dev/datavg/backup /backup
+#echo "/dev/datavg/backup  /backup   xfs  defaults 0 0" >> /etc/fstab
+#findmnt --verify
+
+
