@@ -27,7 +27,7 @@ Solution:
 As John permissions already given in above questions.
 
 Add permissions for testuser now.
-#setfacl -m u:testuser:r-- /shared/report.txt
+#setfacl -m u:testuser:r-- /shared/data.txt
 
 
 Task 3: Group ACL
@@ -38,7 +38,7 @@ Create Developers group if not exist.
 #groupadd developers
 
 Add the permissions for group
-#setfacl -m g:developers:rw- /shared/report.txt
+#setfacl -m g:developers:rw- /shared/project.txt
 
 
 Task 4: Copied File ACL
