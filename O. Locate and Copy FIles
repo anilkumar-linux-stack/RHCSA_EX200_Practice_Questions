@@ -7,6 +7,8 @@ Requirements:
 	• Show their file sizes in a human-readable format.
 Your task: Write the Linux command.
 
+Command:- find /var -type f -size +100M -exec ls -lrth {} \;
+
 
 Task 2: Find and copy large files
 You need to find all files larger than 50 MB under /var/log and copy them into /backup/largefiles.
@@ -17,16 +19,19 @@ Requirements:
 	• Copy the matching files to /backup/largefiles.
 Your task: Write the command.
 
+Command:- find /var/log -type f -size +50M -exec cp -pr {} /backup/largefiles \;
 
 Task 3: Find files modified recently
 Find all files under /home that were modified within the last 7 days.
 Your task: Write the command.
 
+Command:- find /home -type f -mtime -7 
 
 Task 4: Find files by extension
 Find all .log files under /var/log and copy them into /backup/logfiles.
 Your task: Write the command.
 
+Command:- find /var/log -type f -name *.log -exec cp -pr {} /backup/logfiles \;
 
 Task 5: EX200 scenario
 A system administrator wants to find files larger than 200 MB under / and save the results in /root/largefiles.txt.
@@ -35,3 +40,86 @@ Requirements:
 	• Avoid displaying permission-denied errors.
 	• Save matching file paths into the specified file.
 Your task: Write the command.
+
+Command:- find / -type f -size +200M >> /root/largefiles.txt 2>/dev/null
+
+
+Task 6: Find files owned by a user
+Find all regular files owned by user michael under /home and copy them to /root/find.user.
+
+Command:- find /home -type f -user michael -exec cp -pr {} /root/find.user \;
+
+Task 7: Find files with specific permissions
+Find all regular files having permission 777 under /tmp.
+
+Command:- find /tmp -type f -perm 777 
+
+Task 8: Find files modified in the last 24 hours
+Find all regular files under /var/log that were modified within the last 24 hours.
+
+Command:- find /var/log -type f -mmin -/+min (find /var/log -type f -mmin -1440
+
+Task 9: Find files larger than 500 MB
+Find all regular files larger than 500 MB under /home and display their details in human-readable format.
+
+Command:- find /home -type f -size +500M -exec ls -lth {} \;
+
+Task 10: Find empty files
+Find all empty regular files under /var and display their details.
+
+Command:- find /var -type f -size 0 -exec ls -l {} \;
+
+Task 11: Find files belonging to a group
+Find all regular files under /home that belong to the group developers and display their details.
+
+Command:- find /home -type f -group developers -exec ls -l {} \;
+
+Task 12: Find files by name
+Find all files named passwd under /etc and display their full paths.
+
+Command:- find /etc -type f -name passwd -exec ls -l {} \;
+
+Task 13: Find files modified in the last 30 minutes
+Find all regular files under /var/log modified within the last 30 minutes.
+
+Command:- find /var/log -type f -mmin -30
+
+Task 14: Find files with a specific permission
+Find all regular files under /etc that have permission 644 and display their details.
+
+Command:- find /etc -type f -perm 644 -exec ls -l {} \;
+
+Task 15: Find files and save output
+Find all regular files under /var/log larger than 100 MB and save their full paths into /root/largefiles.txt.
+
+Command:- find /var/log -type f -size +100M > /root/largefiles.txt
+
+Task 16: EX200 practice
+Find all files owned by user root under /etc and save their full paths into /root/rootfiles.txt.
+
+Command:- find /etc -type f -user root >/root/rootfiles.txt
+
+Task 17: Find files by size and owner
+Find all regular files larger than 50 MB owned by user michael under /home, and display their details in human-readable format.
+
+Command:- find /home -type f -size +50M -user michael -exec ls -lh {} \;
+
+Task 18: EX200 scenario
+Find all files under /var/log that are:
+	1. Regular files.
+	2. Larger than 10 MB.
+	3. Modified within the last 7 days.
+
+Command:- find /var/log -type f -size +10M -mtime -7
+
+Task 19: EX200 scenario
+Find all regular files under /home that are larger than 100 MB and owned by group developers. Copy them to /backup/developers.
+
+Command:- find /home -type f -size +100M -group developers -exec cp -p {} /backup/developers \;
+
+Task 20: EX200 scenario – Find and delete old files
+The administrator asks you to find all regular files under /var/tmp that have not been modified in the last 30 days and delete them.
+Your task: Write the Linux command.
+
+Command:- find /var/tmp -type f -mtime +30 -exec rm {} \;
+
