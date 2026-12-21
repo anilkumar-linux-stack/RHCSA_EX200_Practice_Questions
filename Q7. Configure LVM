@@ -1,0 +1,79 @@
+Task 1. Create a logical volume Create a new logical volume according to following requirements: 
+a) The logical volume is named qa and belongs to the qagroup volume group and has a size of 60 extents 
+b) Logical volume in the qagroup volume group should have an extents size of 16 MiB. 
+c) The physical volume for the logical volume must be placed on disk /dev/vdb 
+d) Formate the new logical volume with a ext3 filesystem . 
+
+The logical volume should be automatically mounted under Imnt/qa at system boot time
+
+Solution:
+Given Disk is /dev/vdb And the PV should be on /dev/vdb.
+
+Check the disks how many they have given in Exam. If only single disk and multiple questions do partition. 
+
+In my lab the disk I have /dev/sdb of 20GB. 
+
+Calculate size of LV given in the exam 16x60=960M 
+So around 1GB. 
+
+Steps:
+Create partition of 1GB from 20GB Disk.
+#fdisk /dev/sdb
+#n
+#default
+#default
+#default
+Last sector of size which we want.  
+#+1G
+Save it
+#w
+-------------------------------------------------------------------------------------------------------------
+[root@nfs-ansible-dns-ntp-server ~]# fdisk /dev/sdb
+
+Welcome to fdisk (util-linux 2.40.2).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+
+Command (m for help): n
+Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p):
+
+Using default response p.
+Partition number (1-4, default 1):
+First sector (2048-41943039, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-41943039, default 41943039): +1G
+
+Created a new partition 1 of type 'Linux' and of size 1 GiB.
+
+Command (m for help): w
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+[root@nfs-ansible-dns-ntp-server ~]#
+-----------------------------------------------------------------------------------------------------------------------
+
+Now I have 1GB disk - /dev/sdb1
+
+LVM Config:
+Create physical Volume
+#pvcreate /dev/sdb1
+Crete Volume Group with 16M each extent and name qagroup
+#vgcreate -s 16M qagroup /dev/sdb1
+Create Logical Volume with Size of 60extents and name qa
+#lvcreate -n qa -l 60 qagroup
+Format File system
+#mkfs.ext3 /dev/qagroup/qa
+Create Directory
+#mkdir -p /mnt/qa
+Mount the FS
+#mount /dev/qagroup/qa /mnt/qa
+Add entry in the fstab
+#UUID=id     /mnt/qa   ext3   defaults 0 0 
+Verify if fstab configuration
+#findmnt --verify
+ -----------------------------------------------------------------------------------------------------------------------
+
