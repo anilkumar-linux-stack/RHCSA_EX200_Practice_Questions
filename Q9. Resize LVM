@@ -37,5 +37,5 @@ Tasks:
 
 Solution:-
 Extend the lv 100%FREE
-#lvextend -l 100%FREE /dev/datavg/backup -r
+#lvextend -l +100%FREE /dev/datavg/backup
 
