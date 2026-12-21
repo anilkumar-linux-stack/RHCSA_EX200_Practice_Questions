@@ -1,0 +1,73 @@
+Task 1 – Daily Cron Job
+The user john must configure a cron job that executes /bin/echo "hello world" every day at 12:30 PM local system time.
+
+Solution:-
+#vi crontab -e -u john
+#30 12 * * * /bin/echo "hello world"
+
+Task 2 – Multiple Scheduling
+The user john must configure a cron job that executes /usr/bin/date every 15 minutes, Monday through Friday.
+
+Solution:-
+#crontab -e -u john
+#*/15 * * * 1-5 /usr/bin/date
+
+
+Task 3 – Weekly Backup
+The root user must configure a cron job that backs up /etc to /backup/etc-backup.tar every Sunday at 11:00 PM.
+
+Solution:-
+#crontab -e 
+#0 23 * * 0 /bin/tar -cvf /backup/etc-backup.tar /etc
+
+Task 4 – Monthly Report
+The user john must configure a cron job that executes /bin/echo "Monthly Report Generated" on the first day of every month at 9:00 AM.
+
+Solution:-
+#crontab -e -u john
+#0 9 1 * * /bin/echo "Monthly Report Generated"
+
+Task 5 – Disk Monitoring
+The root user must configure a cron job that executes df -h every day at 8:00 AM and appends the output to /var/log/disk-usage.log.
+
+Solution:-
+#crontab -e 
+#0 8 * * * /bin/df -h >> /var/log/disk.usage.log
+
+Task 6 – Multiple Daily Executions
+The user john must configure a cron job that executes /bin/echo "System Check" at 9:00 AM, 1:00 PM, and 6:00 PM every day.
+
+Solution:-
+#crontab -e -u john
+#0 9,13,18 * * * /bin/echo "System Check"
+
+Task 7 – User Cron Access
+Configure the system so that only users listed in /etc/cron.allow can schedule cron jobs. Ensure that john is authorized and testuser is denied access.
+
+Solution:-
+#vi /etc/cron.allow
+#john
+
+Task 8 – Remove Cron Jobs
+The user john has multiple cron jobs configured. Remove all cron jobs belonging to john without deleting the user account.
+
+Solution:-
+#crontab -l -u john > /backup/john-cron-backup
+#crontab -r -u -john
+
+Task 9 – System-wide Cron Job
+Configure a system-wide cron job that executes /usr/bin/uptime every Monday at 7:30 AM.
+
+Solution:-
+#crontab -e 
+#30 7 * * 1 /usr/bin/uptime
+
+Task 10 – Anacron Maintenance
+Configure periodic maintenance tasks using Anacron so that daily, weekly, and monthly jobs execute automatically, even if the server was powered off during their scheduled execution.
+
+Solution:-
+#vi /etc/anacrontab
+#day/week/month  "delay after server starts" job-identify command
+#7  15  daily-job /bin/echo "hello"
+#1 15 weekly-job /bin/echo "hello"
+#30 15 monthly-job /bin/echo "hello"

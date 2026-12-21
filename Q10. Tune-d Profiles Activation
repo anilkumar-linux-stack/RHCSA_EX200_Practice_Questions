@@ -1,0 +1,22 @@
+Task 1. Set the Recommended Tuned Profile
+
+Ensure the tuned service is enabled and running, the recommended profile is active, and the configuration persists after reboot.
+
+Solution:-
+Ensure tuned is installed. 
+#rpm -q tuned
+
+Install tuned
+#yum install tuned
+
+Check enable and start the service
+#systemctl enable --now tuned
+
+Check the existing Profiles
+#tuned-adm profiles
+
+Check the recommended profile
+#tunde-adm recommend
+
+Activate the Given profile
+#tuned-adm profile profile_name
