@@ -119,4 +119,5 @@ Task 15: Special permissions
 Configure /shared so that all users can create files, but users cannot delete other users' files from that directory.
 
 Solution:
+#chmod o+t /shared
 
