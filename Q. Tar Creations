@@ -1,0 +1,88 @@
+Lab 1 – Create a tar archive
+Use the following existing files:
+	• /etc/hosts
+	• /etc/hostname
+	• /etc/fstab
+Create an uncompressed archive named /tmp/config_backup.tar.
+
+Solution:
+#tar -cvf /tmp/config_backup.tar /etc/hosts /etc/hostname /etc/fstab
+
+Lab 2 – Create a gzip-compressed archive
+Use the existing directory /etc/ssh.
+Create /tmp/ssh_backup.tar.gz.
+
+Solution:
+#tar -cvzf /tmp/ssh_backup.tar.gz /etc/ssh
+
+Lab 3 – Create a bzip2-compressed archive
+Use the existing directory /usr/share/doc.
+Create /tmp/docs_backup.tar.bz2.
+
+Solution:
+#tar -jcvf /tmp/docs_backup.tar.bz2 /usr/share/doc
+
+Lab 4 – Create an xz-compressed archive
+Use the existing directory /var/log.
+Create /tmp/logs_backup.tar.xz.
+
+Solution:
+#tar -Jcvf /tmp/logs_backup.tar.xz /var/log
+
+Lab 5 – List archive contents
+Without extracting anything, display the contents of:
+/tmp/ssh_backup.tar.gz
+Also display detailed information about the archived files.
+
+Solution:
+#tar -tvf /tmp/ssh_backup.tar.gz 
+
+Lab 6 – Extract an archive
+Extract /tmp/config_backup.tar into /tmp/restore.
+Verify that all three configuration files are extracted.
+
+Solution:
+Create a dir
+#mkdir /tmp/restore
+#tar -xvf /tmp/config_backup.tar  -C /tmp/restore
+
+Lab 7 – Extract a specific file
+From /tmp/config_backup.tar, extract only:
+etc/hostname
+Extract it into /tmp/single_restore.
+
+Solution:
+Create a dir
+#mkdir /tmp/single_restore
+#tar -xvf /tmp/config_backup.tar -C /tmp/single_restore etc/hostname
+
+Lab 8 – Create an archive with exclusion
+Use /etc as your source directory.
+Create /tmp/etc_backup.tar.gz, excluding the following file:
+/etc/hosts
+
+Solution:
+#tar -cvfz /tmp/etc_backup.tar.gz --exclude='/etc/hosts' /etc
+
+Lab 9 – Append a file to an existing archive
+Use the existing archive /tmp/config_backup.tar.
+Add the existing file:
+/etc/resolv.conf
+Verify that the file has been added to the archive.
+
+Solution:
+#tar -rvf /tmp/config_backup.tar /etc/resolv.conf
+
+Lab 10 – Complete backup and restore scenario
+Use /var/log as your source directory.
+	1. Create a gzip-compressed archive named /tmp/varlog_backup.tar.gz.
+	2. List its contents without extracting.
+	3. Extract it into /tmp/final_restore.
+	4. Verify that the extracted directory structure and files are present.
+
+Solution:
+#tar -cvzf  /tmp/varlog_backup.tar.gz /var/log
+#tar -tvf /tmp/varlog_backup.tar.gz
+#tar -xvzf /tmp/varlog_backup.tar.gz -C /tmp/final_restore
+#ls -lrt /tmp/final_restore
+
