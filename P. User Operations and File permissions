@@ -91,12 +91,32 @@ Solution:
 #chown john:developers /data/project.txt
 
 Task 14: Set default file permissions
-Configure the default permissions for a user so that newly created files have permissions 640 and newly created directories have permissions 750.
+Configure the default permissions for a user john so that newly created files have permissions 640 and newly created directories have permissions 750.
 
-Solution:
+Solution: 
+Set umask for user john.
+
+Check the current umask value
+#umask 
+
+Set the new umask value
+#umask value
+
+Default permissions are:- 
+D 777-750=027
+
+#umask 027
+Try to create dir and file check permissions.
+
+But above one is temporary. To make it permanent.
+Add entry in user home directory .bashrc file
+#vi .bashrc
+#umask 027
+
 
 
 Task 15: Special permissions
 Configure /shared so that all users can create files, but users cannot delete other users' files from that directory.
 
 Solution:
+
